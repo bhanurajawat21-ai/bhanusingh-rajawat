@@ -1,0 +1,224 @@
+{{ 'custom-grid.css' | asset_url | stylesheet_tag }}
+
+<div class="tisso-vision-section">
+  <h2 class="tisso-vision-title">Tisso vision in the wild</h2>
+  
+  <div class="tisso-vision-grid">
+    <!-- Row 1 -->
+    <div class="grid-item">
+      <div class="image-wrapper">
+        <img src="{{ 'bag-lifestyle.jpg' | asset_url }}" alt="Black leather bag lifestyle" loading="lazy">
+        <button class="quick-view-btn" aria-label="Quick view">+</button>
+      </div>
+    </div>
+    
+    <div class="grid-item">
+      <div class="image-wrapper">
+        <img src="{{ 'suit-lifestyle.jpg' | asset_url }}" alt="Man in blue suit" loading="lazy">
+        <button class="quick-view-btn" aria-label="Quick view">+</button>
+      </div>
+    </div>
+    
+    <div class="grid-item">
+      <div class="image-wrapper">
+        <img src="{{ 'plaid-shirt.jpg' | asset_url }}" alt="Red plaid shirt" loading="lazy">
+        <button class="quick-view-btn" aria-label="Quick view">+</button>
+      </div>
+    </div>
+
+    <!-- Row 2 -->
+    <div class="grid-item">
+      <div class="image-wrapper">
+        <img src="{{ 'leather-jacket.jpg' | asset_url }}" alt="Black leather jacket" loading="lazy">
+        <button class="quick-view-btn" aria-label="Quick view">+</button>
+      </div>
+    </div>
+    
+    <div class="grid-item">
+      <div class="image-wrapper">
+        <img src="{{ 'varsity-jacket.jpg' | asset_url }}" alt="Grey varsity jacket" loading="lazy">
+        <button class="quick-view-btn" aria-label="Quick view">+</button>
+      </div>
+    </div>
+    
+    <div class="grid-item">
+      <div class="image-wrapper">
+        <img src="{{ 'denim-jacket.jpg' | asset_url }}" alt="Woman in denim jacket" loading="lazy">
+        <button class="quick-view-btn" aria-label="Quick view">+</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Tisso Vision Grid",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Section Title",
+      "default": "Tisso vision in the wild"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Tisso Vision Grid"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.tisso-vision-section {
+  padding: 100px 40px;
+  background-color: #FFFFFF;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.tisso-vision-title {
+  font-size: 42px;
+  line-height: 1.2;
+  margin: 0 0 48px;
+  color: #000000;
+  text-align: left;
+  font-weight: 400;
+  font-family: "Helvetica Neue", sans-serif;
+}
+
+.tisso-vision-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin: 0 auto;
+}
+
+.grid-item {
+  position: relative;
+  aspect-ratio: 4/5;
+  overflow: hidden;
+  border-radius: 4px;
+  background-color: #f5f5f5;
+}
+
+.image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+
+.image-wrapper img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.grid-item:hover img {
+  transform: scale(1.03);
+}
+
+.quick-view-btn {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  border: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  line-height: 1;
+  cursor: pointer;
+  color: #000;
+  opacity: 0;
+  transform: translateY(-5px);
+  transition: all 0.3s ease;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.grid-item:hover .quick-view-btn {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.quick-view-btn:hover {
+  background: #FFFFFF;
+  transform: translateY(0) scale(1.05);
+}
+
+@media screen and (max-width: 989px) {
+  .tisso-vision-section {
+    padding: 80px 24px;
+  }
+
+  .tisso-vision-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24px;
+  }
+
+  .tisso-vision-title {
+    font-size: 36px;
+    margin-bottom: 40px;
+  }
+
+  .quick-view-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 24px;
+    top: 16px;
+    right: 16px;
+  }
+}
+
+@media screen and (max-width: 749px) {
+  .tisso-vision-section {
+    padding: 60px 16px;
+  }
+
+  .tisso-vision-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .tisso-vision-title {
+    font-size: 32px;
+    margin-bottom: 32px;
+  }
+
+  .quick-view-btn {
+    opacity: 1;
+    transform: translateY(0);
+    width: 32px;
+    height: 32px;
+    font-size: 20px;
+    top: 12px;
+    right: 12px;
+  }
+
+  .grid-item {
+    aspect-ratio: 3/4;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+document.addEventListener('DOMContentLoaded', function() {
+  const quickViewButtons = document.querySelectorAll('.quick-view-btn');
+  
+  quickViewButtons.forEach(button => {
+    button.addEventListener('click', function(e) {
+      e.preventDefault();
+      // Quick view functionality can be implemented here
+      console.log('Quick view clicked');
+    });
+  });
+});
+{% endjavascript %}

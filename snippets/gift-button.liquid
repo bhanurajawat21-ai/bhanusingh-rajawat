@@ -1,0 +1,39 @@
+<a href="/collections/all" class="gift-button">
+  <span class="gift-button__text">CHOOSE GIFT</span>
+  <span class="gift-button__arrow">→</span>
+</a>
+
+{% stylesheet %}
+.gift-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  background-color: #FFE44D;
+  color: #000000;
+  padding: 16px 32px;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 15px;
+  transition: all 0.3s ease;
+  border-radius: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.gift-button:hover {
+  background-color: #FFD700;
+  transform: translateY(-1px);
+}
+
+.gift-button__arrow {
+  font-size: 18px;
+  line-height: 1;
+}
+
+@media screen and (max-width: 749px) {
+  .gift-button {
+    padding: 10px 20px;
+    font-size: 13px;
+  }
+}
+{% endstylesheet %}

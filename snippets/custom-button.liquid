@@ -1,0 +1,61 @@
+{% liquid
+  assign button_class = 'custom-button'
+  if custom_class
+    assign button_class = button_class | append: ' ' | append: custom_class
+  endif
+%}
+
+<a
+  href="{{ button_link | default: '#' }}"
+  class="{{ button_class }}"
+  {% if button_target == '_blank' %}
+    target="_blank"
+    rel="noopener noreferrer"
+  {% endif %}
+>
+  <span class="button-text">{{ button_text }}</span>
+  {% if show_arrow %}
+    <span class="button-arrow">→</span>
+  {% endif %}
+</a>
+
+{% stylesheet %}
+  .custom-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 24px;
+    background-color: #FFD700; /* Yellow background */
+    color: #000000;
+    text-decoration: none;
+    border-radius: 0;
+    font-weight: 500;
+    font-size: 16px;
+    transition: all 0.3s ease;
+    min-width: 160px;
+    text-align: center;
+  }
+
+  .custom-button:hover {
+    background-color: #FFE44D;
+    transform: translateY(-2px);
+  }
+
+  .button-text {
+    font-family: var(--font-body--family);
+  }
+
+  .button-arrow {
+    font-size: 20px;
+    line-height: 1;
+  }
+
+  /* Right-aligned container */
+  .button-container-right {
+    display: flex;
+    justify-content: flex-end;
+    padding: 20px;
+    width: 100%;
+  }
+{% endstylesheet %}

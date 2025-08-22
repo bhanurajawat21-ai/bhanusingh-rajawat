@@ -1,0 +1,331 @@
+{{ 'base.css' | asset_url | stylesheet_tag }}
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+
+<div class="desktop-section">
+  <div class="header">
+    <div class="header-content">
+      <div class="logo">
+        <img src="{{ 'Group 1000007777.svg' | asset_url }}" alt="TISSO VISON" class="logo-image">
+      </div>
+      <div class="header-text">Find the ideal gift for your loved ones.</div>
+      <a href="/collections/all" class="choose-gift-btn">CHOOSE GIFT →</a>
+    </div>
+  </div>
+
+  <div class="gift-guide-section">
+    <div class="gift-guide-hero">
+      <!-- Background SVG -->
+      <div class="background-svg">
+        <img src="{{ 'Group 1000008197.svg' | asset_url }}" alt="" role="presentation">
+      </div>
+      <div class="gift-guide-content">
+        <h1 class="gift-guide-title">The Gift Guide</h1>
+        <div class="gift-guide-description">
+          <p>Discover Joy: Your Ultimate Holiday Gift Destination.</p>
+          <p>Explore our curated selection and find the perfect gifts to delight your loved ones this holiday season.</p>
+        </div>
+        <a href="/collections/all" class="shop-now-btn">
+          SHOP NOW
+          <svg class="arrow-icon" width="24" height="24" viewBox="0 0 24 24">
+            <path d="M13.5 19l-1.4-1.4 5.1-5.1H3v-2h14.2l-5.1-5.1L13.5 4l7.5 7.5-7.5 7.5z"/>
+          </svg>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <div class="sustainable-info-section">
+    <div class="sustainable-info">
+      SUSTAINABLE, ETHICALLY MADE CLOTHES IN SIZES XXS TO 6XL
+    </div>
+  </div>
+</div>
+
+<div class="mobile-section">
+  <img src="{{ 'Home page_M.svg' | asset_url }}" alt="" role="presentation" class="mobile-hero-svg">
+</div>
+
+{% schema %}
+{
+  "name": "Gift Guide Hero",
+  "tag": "section",
+  "class": "section",
+  "settings": [],
+  "presets": [
+    {
+      "name": "Gift Guide Hero"
+    }
+  ]
+}
+{% endschema %}
+
+{% stylesheet %}
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #FFFFFF;
+  z-index: 100;
+  padding: 8px 0;
+}
+
+.header-content {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 36px;
+  position: relative;
+}
+
+.logo {
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+}
+
+.logo-image {
+  height: 18px;
+  width: auto;
+  display: block;
+}
+
+.header-text {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #000000;
+  font-size: 13px;
+  text-align: center;
+  margin: 0;
+  width: auto;
+  white-space: nowrap;
+  font-family: 'Jost', sans-serif;
+}
+
+.choose-gift-btn {
+  flex-shrink: 0;
+  margin-left: auto;
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 16px;
+  font-size: 12px;
+  background: #FFE145;
+  color: #000000;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 14px;
+  transition: background-color 0.3s ease;
+  font-family: 'Jost', sans-serif;
+}
+
+.choose-gift-btn:hover {
+  background: #FFD700;
+}
+.gift-guide-section {
+  background-color: #FFFFFF;
+  width: 100%;
+  position: relative;
+  height: 100vh;
+  min-height: 800px;
+  overflow: hidden;
+  font-family: 'Jost', sans-serif;
+}
+
+.gift-guide-hero {
+  max-width: 1600px;
+  margin: 0 auto;
+  position: relative;
+  width: 100%;
+  height: 100%;
+  background-color: #FFFFFF;
+}
+
+.background-svg {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  pointer-events: none;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #FFFFFF;
+}
+
+.background-svg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  max-width: none;
+}
+
+.gift-guide-content {
+  position: absolute;
+  bottom: 50px;
+  left: 80px;
+  z-index: 2;
+  max-width: 480px;
+  background-color: #FFFFFF;
+}
+
+.gift-guide-title {
+  font-size: 56px;
+  line-height: 1.1;
+  margin: 0 0 24px;
+  position: relative;
+  top: 0px;
+  color: #000000;
+  font-weight: 500;
+}
+
+.gift-guide-description {
+  margin-bottom: 32px;
+}
+
+.gift-guide-description p {
+  font-size: 18px;
+  line-height: 1.4;
+  color: #000000;
+  margin: 0 0 4px;
+  max-width: 480px;
+}
+
+.shop-now-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 16px 32px;
+  background: #000000;
+  color: #FFFFFF;
+  text-decoration: none;
+  font-weight: 500;
+  font-size: 16px;
+  transition: all 0.3s ease;
+  margin-bottom: 32px;
+}
+
+.shop-now-btn:hover {
+  background: #FFE145;
+  color: #000000;
+}
+
+.shop-now-btn .arrow-icon {
+  width: 24px;
+  height: 24px;
+  fill: currentColor;
+  transition: transform 0.3s ease;
+}
+
+.shop-now-btn:hover .arrow-icon {
+  transform: translateX(4px);
+}
+
+.sustainable-info-section {
+  width: 100%;
+  background: #F8F8F8;
+  border-top: 1px solid #E5E5E5;
+  padding: 15px 0;
+  margin-top: -1px;
+  font-family: 'Jost', sans-serif;
+}
+
+.sustainable-info {
+  font-size: 14px;
+  color: #000000;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  text-align: center;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+@media screen and (max-width: 989px) {
+  .header {
+    padding: 6px 0;
+  }
+
+  .header-content {
+    padding: 0 20px;
+    height: 32px;
+  }
+
+  .logo-image {
+    height: 16px;
+  }
+
+  .header-text {
+    font-size: 12px;
+    width: 40%;
+    white-space: normal;
+    text-align: center;
+  }
+
+  .choose-gift-btn {
+    padding: 5px 14px;
+    font-size: 11px;
+  }
+  .gift-guide-section {
+    height: 80vh;
+    min-height: 700px;
+  }
+
+  .gift-guide-hero {
+    padding: 0 24px;
+  }
+
+  .background-svg {
+    width: 95%;
+    height: 95%;
+  }
+
+  .gift-guide-content {
+    bottom: 100px;
+    left: 60px;
+    max-width: 400px;
+  }
+
+  .gift-guide-title {
+    font-size: 48px;
+    margin-bottom: 20px;
+    top: 30px;
+  }
+
+  .gift-guide-description p {
+    font-size: 16px;
+  }
+}
+
+.desktop-section {
+  display: block;
+}
+
+.mobile-section {
+  display: none;
+}
+
+@media screen and (max-width: 749px) {
+  .desktop-section {
+    display: none;
+  }
+
+  .mobile-section {
+    display: block;
+  }
+
+  .mobile-hero-svg {
+    width: 100%;
+    height: auto;
+    display: block;
+  }
+}
+{% endstylesheet %}
+
+{% javascript %}
+{% endjavascript %}

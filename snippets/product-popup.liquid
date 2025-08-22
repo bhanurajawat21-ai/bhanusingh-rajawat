@@ -1,0 +1,235 @@
+<!-- Product Popup Modal -->
+<div id="productPopup" class="product-popup" aria-hidden="true">
+  <div class="popup-overlay"></div>
+  <div class="popup-content">
+    <button class="close-popup" aria-label="Close">×</button>
+    
+    <div class="popup-grid">
+      <!-- Product Image -->
+      <div class="product-image">
+        <img src="" alt="" id="popupImage">
+      </div>
+
+      <!-- Product Details -->
+      <div class="product-details">
+        <h2 id="popupTitle">Tailored jacket</h2>
+        <div class="product-price">980,00€</div>
+        <p id="popupDescription" class="product-description">This one-piece swimsuit is crafted from jersey featuring an allover micro Monogram motif in relief.</p>
+        
+        <!-- Color Selection -->
+        <div class="color-selection">
+          <label>Color</label>
+          <div class="color-options">
+            <button class="color-btn active" data-color="Blue">Blue</button>
+            <button class="color-btn" data-color="Black">Black</button>
+          </div>
+        </div>
+
+        <!-- Size Selection -->
+        <div class="size-selection">
+          <label>Size</label>
+          <div class="custom-select">
+            <select id="sizeSelect">
+              <option value="">Choose your size</option>
+              <option value="s">S</option>
+              <option value="m">M</option>
+              <option value="l">L</option>
+              <option value="xl">XL</option>
+            </select>
+            <span class="select-arrow">▼</span>
+          </div>
+        </div>
+
+        <!-- Add to Cart Button -->
+        <button class="add-to-cart-btn">ADD TO CART</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<style>
+.product-popup {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1000;
+}
+
+.product-popup[aria-hidden="false"] {
+  display: block;
+}
+
+.popup-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0, 0, 0, 0.5);
+}
+
+.popup-content {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: white;
+  width: 90%;
+  max-width: 800px;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.close-popup {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  cursor: pointer;
+  z-index: 2;
+  color: #000;
+}
+
+.popup-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.product-image {
+  height: 500px;
+  overflow: hidden;
+}
+
+.product-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.product-details {
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.product-details h2 {
+  font-size: 24px;
+  margin: 0;
+}
+
+.product-price {
+  font-size: 20px;
+  font-weight: 500;
+}
+
+.product-description {
+  color: #666;
+  font-size: 14px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.color-selection,
+.size-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.color-selection label,
+.size-selection label {
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.color-options {
+  display: flex;
+  gap: 8px;
+}
+
+.color-btn {
+  padding: 8px 16px;
+  border: 1px solid #ddd;
+  background: white;
+  cursor: pointer;
+}
+
+.color-btn.active {
+  border-color: #000;
+  background: #000;
+  color: white;
+}
+
+.custom-select {
+  position: relative;
+  width: 100%;
+}
+
+.custom-select select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  appearance: none;
+  background: white;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.select-arrow {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 10px;
+  pointer-events: none;
+}
+
+.add-to-cart-btn {
+  margin-top: 20px;
+  padding: 16px;
+  background: black;
+  color: white;
+  border: none;
+  width: 100%;
+  cursor: pointer;
+  font-weight: 500;
+  transition: background-color 0.2s;
+}
+
+.add-to-cart-btn:hover {
+  background: #333;
+}
+
+@media (max-width: 768px) {
+  .popup-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .product-image {
+    height: 300px;
+  }
+
+  .product-details {
+    padding: 24px;
+  }
+}
+</style>
+
+{% javascript %}
+document.addEventListener('DOMContentLoaded', function() {
+  // Color selection
+  const colorBtns = document.querySelectorAll('.color-btn');
+  colorBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      colorBtns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    });
+  });
+});
+{% endjavascript %}

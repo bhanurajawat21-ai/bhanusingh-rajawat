@@ -1,0 +1,28 @@
+<div class="header-tagline">
+  <p class="header-tagline__text">Find the ideal gift for your loved ones.</p>
+</div>
+
+{% stylesheet %}
+.header-tagline {
+  text-align: center;
+  width: 100%;
+}
+
+.header-tagline__text {
+  margin: 0;
+  font-size: 15px;
+  color: #000000;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: nowrap;
+  font-family: var(--font-body--family);
+  display: block;
+  text-align: center;
+}
+
+@media screen and (max-width: 749px) {
+  .header-tagline {
+    display: none;
+  }
+}
+{% endstylesheet %}
